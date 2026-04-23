@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude ile Profesyonel E-posta Yazma Rehberi</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1208;
+    --cream: #f5f0e8;
+    --warm: #e8dfc8;
+    --accent: #c8522a;
+    --gold: #b8923a;
+    --muted: #8a7a65;
+    --card: #fffdf8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 80px 40px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    border: 1px solid rgba(200,180,140,0.15);
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 40px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    border: 1px solid rgba(200,82,42,0.2);
+  }
+
+  .header-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .badge {
+    display: inline-block;
+    background: var(--accent);
+    color: white;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 2px;
+    margin-bottom: 28px;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.6rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    letter-spacing: -0.5px;
+  }
+
+  h1 span {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .subtitle {
+    color: rgba(245,240,232,0.65);
+    font-size: 1.05rem;
+    max-width: 540px;
+    margin-bottom: 40px;
+  }
+
+  .header-meta {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+
+  .meta-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: rgba(245,240,232,0.5);
+  }
+
+  .meta-item strong {
+    color: var(--cream);
+    font-weight: 500;
+  }
+
+  /* MAIN */
+  main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 60px 40px 100px;
+  }
+
+  /* INTRO SECTION */
+  .intro-box {
+    background: var(--card);
+    border: 1px solid var(--warm);
+    border-left: 4px solid var(--accent);
+    padding: 32px 36px;
+    margin-bottom: 64px;
+    border-radius: 2px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .intro-box h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    margin-bottom: 12px;
+    color: var(--ink);
+  }
+
+  .intro-box p {
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  /* SECTION TITLE */
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .section-label span {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--warm);
+  }
+
+  /* EMAIL CARDS */
+  .email-card {
+    background: var(--card);
+    border: 1px solid var(--warm);
+    border-radius: 4px;
+    margin-bottom: 48px;
+    overflow: hidden;
+    animation: fadeUp 0.5s ease both;
+    box-shadow: 0 2px 20px rgba(26,18,8,0.04);
+  }
+
+  .email-card:nth-child(2) { animation-delay: 0.1s; }
+  .email-card:nth-child(3) { animation-delay: 0.2s; }
+  .email-card:nth-child(4) { animation-delay: 0.3s; }
+  .email-card:nth-child(5) { animation-delay: 0.4s; }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 28px;
+    background: var(--ink);
+    color: var(--cream);
+  }
+
+  .card-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--gold);
+    opacity: 0.6;
+    line-height: 1;
+    min-width: 32px;
+  }
+
+  .card-title {
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+  }
+
+  .card-tag {
+    margin-left: auto;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.4);
+    font-weight: 400;
+  }
+
+  .card-body {
+    padding: 28px;
+  }
+
+  /* PROMPT BOX */
+  .prompt-box {
+    background: #f0ebe0;
+    border-radius: 3px;
+    padding: 20px 24px;
+    margin-bottom: 20px;
+    position: relative;
+  }
+
+  .box-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  .prompt-text {
+    font-size: 0.9rem;
+    color: var(--ink);
+    font-style: italic;
+    line-height: 1.6;
+  }
+
+  /* RESPONSE BOX */
+  .response-box {
+    background: #fff;
+    border: 1px solid var(--warm);
+    border-radius: 3px;
+    padding: 20px 24px;
+  }
+
+  .response-box .box-label {
+    color: var(--gold);
+  }
+
+  .response-text {
+    font-size: 0.88rem;
+    color: #3a3028;
+    line-height: 1.75;
+  }
+
+  .response-text .email-line {
+    display: block;
+    padding: 2px 0;
+  }
+
+  .response-text .email-subject {
+    font-weight: 500;
+    color: var(--ink);
+    border-bottom: 1px solid var(--warm);
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+  }
+
+  /* TIPS */
+  .tips-section {
+    margin-top: 72px;
+    padding-top: 40px;
+    border-top: 1px solid var(--warm);
+  }
+
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-top: 32px;
+  }
+
+  .tip-card {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 24px;
+    border-radius: 3px;
+  }
+
+  .tip-icon {
+    font-size: 1.6rem;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .tip-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    margin-bottom: 8px;
+    color: var(--gold);
+  }
+
+  .tip-card p {
+    font-size: 0.82rem;
+    color: rgba(245,240,232,0.6);
+    line-height: 1.6;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    color: rgba(245,240,232,0.4);
+    text-align: center;
+    padding: 32px;
+    font-size: 0.8rem;
+  }
+
+  footer strong {
+    color: var(--gold);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 600px) {
+    header { padding: 50px 24px 40px; }
+    main { padding: 40px 24px 60px; }
+    .card-header { padding: 16px 20px; }
+    .card-body { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="badge">Claude 101 — Proje Kanıtı</div>
+    <h1>Claude ile<br><span>Profesyonel</span><br>E-posta Yazma</h1>
+    <p class="subtitle">Günlük iş hayatında en çok zaman alan işlerden biri e-posta yazmak. Claude bu süreci nasıl hızlandırıyor? 5 gerçek senaryoyla rehber.</p>
+    <div class="header-meta">
+      <div class="meta-item">📍 <strong>Anthropic Academy</strong> · Claude 101</div>
+      <div class="meta-item">🗓 <strong>2026</strong> · Kişisel Proje</div>
+      <div class="meta-item">✍️ <strong>5 Senaryo</strong> · Türkçe</div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <div class="intro-box">
+    <h2>Claude Nedir?</h2>
+    <p>Claude, Anthropic tarafından geliştirilen bir yapay zeka asistanıdır. E-posta yazmak, metin özetlemek, fikir üretmek, belge düzenlemek gibi onlarca iş görevinde saniyeler içinde yardım sağlar. Bu rehberde Claude'un e-posta yazma konusundaki gerçek gücünü 5 farklı senaryo üzerinden göreceksiniz.</p>
+  </div>
+
+  <div class="section-label">
+    <span>5 E-posta Senaryosu</span>
+  </div>
+
+  <!-- KART 1 -->
+  <div class="email-card">
+    <div class="card-header">
+      <div class="card-number">01</div>
+      <div class="card-title">İş Başvurusu Sonrası Takip E-postası</div>
+      <div class="card-tag">Kariyer</div>
+    </div>
+    <div class="card-body">
+      <div class="prompt-box">
+        <div class="box-label">🧠 Prompt — Claude'a Verilen Komut</div>
+        <div class="prompt-text">"Bir şirkete 2 hafta önce iş başvurusu yaptım, haber alamadım. Nazik ama ısrarcı bir takip e-postası yaz. Şirket adı TechCo, pozisyon Pazarlama Uzmanı."</div>
+      </div>
+      <div class="response-box">
+        <div class="box-label">✉️ Claude'un Yazdığı E-posta</div>
+        <div class="response-text">
+          <span class="email-subject">Konu: Pazarlama Uzmanı Başvurusu — Takip</span>
+          <span class="email-line">Sayın TechCo İnsan Kaynakları Ekibi,</span>
+          <span class="email-line">&nbsp;</span>
+          <span class="email-line">Yaklaşık iki hafta önce Pazarlama Uzmanı pozisyonu için ilettiğim başvuruma ilişkin bir güncelleme almak amacıyla yazıyorum. Şirketinizin büyüme odaklı pazarlama anlayışı ve sektördeki konumu, bu pozisyonu benim için özellikle anlamlı kılıyor.</span>
+          <span class="email-line">&nbsp;</span>
+          <span class="email-line">Sürecin herhangi bir aşamasında ek bilgi veya belge talep ederseniz memnuniyetle iletebilirim. Değerlendirmenizi sabırsızlıkla bekliyorum.</span>
+          <span class="email-line">&nbsp;</span>
+          <span class="email-line">Saygılarımla,<br>[İsim]</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KART 2 -->
+  <div class="email-card">
+    <div class="card-header">
+      <div class="card-number">02</div>
+      <div class="card-title">Toplantı Erteleme E-postası</div>
+      <div class="card-tag">İş Hayatı</div>
+    </div>
+    <div class="card-body">
+      <div class="prompt-box">
+        <div class="box-label">🧠 Prompt — Claude'a Verilen Komut</div>
+        <div class="prompt-text">"Yarın sabah 10:00'da planlanan müşteri toplantısını ertelemem gerekiyor, acil bir durum çıktı. Özür dileyen ve yeni zaman öneren kısa bir e-posta yaz."</div>
+      </div>
+      <div class="response-box">
+        <div class="box-label">✉️ Claude'un Yazdığı E-posta</div>
+        <div class="response-text">
+          <span class="email-subject">Konu: Yarınki Toplantı Hk. — Erteleme Talebi</span>
+          <span class="email-line">Sayın [Ad Soyad],</span>
+          <span class="email-line">&nbsp;</span>
+          <span class="email-line">Beklenmedik bir durum nedeniyle yarın sabah 10:00'daki toplantımızı maalesef gerçekleştiremeyeceğim. Bu gecikmeden dolayı özür dilerim.</span>
+          <span class="email-line">&nbsp;</span>
+          <span class="email-line">Toplantımızı Perşembe 14:00 veya Cuma 10:00 için yeniden planlamak uygun olur mu? Size en uygun zamanı belirtirseniz takvimi buna göre düzenleyebilirim.</span>
+          <span class="email-line">&nbsp;</span>
+          <span class="email-line">İlginiz için teşekkür eder, anlayışınıza sığınırım.<br>[İsim]</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KART 3 -->
+  <div class="email-card">
+    <div class="card-header">
+      <div class="card-number">03</div>
+      <div class="card-title">Freelance Teklif E-postası</div>
+      <div class="card-tag">Serbest Çalışma</div>
+    </div>
+    <div class="card-body">
+      <div class="prompt-box">
+        <div class="box-label">🧠 Prompt — Claude'a Verilen Komut</div>
+        <div class="prompt-text">"Bir e-ticaret sitesi için sosyal medya yönetimi teklifi sunacağım. Aylık 3000₺ ücret, Instagram + TikTok, haftada 3 içerik. Profesyonel bir teklif e-postası yaz."</div>
+      </div>
+      <div class="response-box">
+        <div class="box-label">✉️ Claude'un Yazdığı E-posta</div>
+        <div class="response-text">
+          <span class="email-subject">Konu: Sosyal Medya Yönetimi Hizmet Teklifi</span>
+          <span class="email-line">Sayın [Ad Soyad],</span>
+          <span class="email-line">&nbsp;</span>
+          <span class="email-line">Markanızın Instagram ve TikTok kanalları için kapsamlı bir sosyal medya yönetimi hizmeti sunmak istiyorum.</span>
+          <span class="email-line">&nbsp;</span>
+          <span class="email-line"><strong>Hizmet Kapsamı</strong><br>• Platform: Instagram & TikTok<br>• Haftalık içerik: 3 özgün paylaşım<br>• Topluluk yönetimi & yorum takibi<br>• Aylık performans raporu</span>
+          <span class="email-line">&nbsp;</span>
+          <span class="email-line"><strong>Aylık Ücret:</strong> 3.000 ₺ (KDV dahil)</span>
+          <span class="email-line">&nbsp;</span>
+          <span class="email-line">Detayları görüşmek için uygun olduğunuz bir zaman dilimini paylaşabilirsiniz.<br>[İsim]</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KART 4 -->
+  <div class="email-card">
+    <div class="card-header">
+      <div class="card-number">04</div>
+      <div class="card-title">Müşteri Şikayetine Yanıt</div>
+      <div class="card-tag">Müşteri İlişkileri</div>
+    </div>
+    <div class="card-body">
+      <div class="prompt-box">
+        <div class="box-label">🧠 Prompt — Claude'a Verilen Komut</div>
+        <div class="prompt-text">"Bir müşteri ürünün geç gelmesinden şikayet etti ve sinirli. Empati kuran, özür dileyen ve çözüm sunan profesyonel bir yanıt e-postası yaz."</div>
+      </div>
+      <div class="response-box">
+        <div class="box-label">✉️ Claude'un Yazdığı E-posta</div>
+        <div class="response-text">
+          <span class="email-subject">Konu: Siparişiniz Hakkında — Çözüm Bildirimi</span>
+          <span class="email-line">Sayın [Ad Soyad],</span>
+          <span class="email-line">&nbsp;</span>
+          <span class="email-line">Yaşadığınız gecikme için içtenlikle özür dileriz. Siparişinizin zamanında ulaşmaması kabul edilemez bir durum ve bunun yarattığı hayal kırıklığını anlıyoruz.</span>
+          <span class="email-line">&nbsp;</span>
+          <span class="email-line">Siparişiniz [tarih] itibarıyla kargoya verilmiş olup tahmini teslim tarihi [tarih]'tir. Yaşanan aksaklık nedeniyle bir sonraki alışverişinizde geçerli %15 indirim kuponu tanımlanmıştır.</span>
+          <span class="email-line">&nbsp;</span>
+          <span class="email-line">Başka bir sorunuz olursa yanınızdayız.<br>Müşteri Hizmetleri Ekibi</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KART 5 -->
+  <div class="email-card">
+    <div class="card-header">
+      <div class="card-number">05</div>
+      <div class="card-title">Nazik Red E-postası</div>
+      <div class="card-tag">İş Birliği</div>
+    </div>
+    <div class="card-body">
+      <div class="prompt-box">
+        <div class="box-label">🧠 Prompt — Claude'a Verilen Komut</div>
+        <div class="prompt-text">"Bir iş birliği teklifini reddetmem gerekiyor ama ilişkiyi korumak istiyorum. Kapıyı kapatmayan, saygılı ve kısa bir red e-postası yaz."</div>
+      </div>
+      <div class="response-box">
+        <div class="box-label">✉️ Claude'un Yazdığı E-posta</div>
+        <div class="response-text">
+          <span class="email-subject">Konu: İş Birliği Teklifiniz Hakkında</span>
+          <span class="email-line">Sayın [Ad Soyad],</span>
+          <span class="email-line">&nbsp;</span>
+          <span class="email-line">Detaylı teklifinizi paylaştığınız için teşekkür ederim. Yaptığınız çalışmayı gerçekten değerli buluyorum; ancak mevcut önceliklerimiz nedeniyle bu iş birliğini şu an hayata geçirmek mümkün değil.</span>
+          <span class="email-line">&nbsp;</span>
+          <span class="email-line">İleride koşulların uygun hale gelmesi durumunda yeniden değerlendirmekten memnuniyet duyarım. Başarılarınızın devamını dilerim.</span>
+          <span class="email-line">&nbsp;</span>
+          <span class="email-line">Saygılarımla,<br>[İsim]</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIPS -->
+  <div class="tips-section">
+    <div class="section-label">
+      <span>Pratik İpuçları</span>
+    </div>
+
+    <div class="tips-grid">
+      <div class="tip-card">
+        <span class="tip-icon">🎯</span>
+        <h3>Bağlamı Net Ver</h3>
+        <p>Prompta şirket adı, pozisyon, ton ve amacı ekle. Ne kadar detay verirsen, o kadar iyi sonuç alırsın.</p>
+      </div>
+      <div class="tip-card">
+        <span class="tip-icon">🔁</span>
+        <h3>Revizyonu İste</h3>
+        <p>"Daha kısa yaz", "daha resmi ol" veya "madde madde listele" diyerek sonucu istediğin hale getirebilirsin.</p>
+      </div>
+      <div class="tip-card">
+        <span class="tip-icon">🌐</span>
+        <h3>Dil Seçimi Önemli</h3>
+        <p>Claude Türkçe e-posta yazar; ama "formal Türkçe" veya "samimi Türkçe" diyerek tonu da ayarlayabilirsin.</p>
+      </div>
+      <div class="tip-card">
+        <span class="tip-icon">✂️</span>
+        <h3>Düzenle, Gönder</h3>
+        <p>Claude bir taslak üretir. İsim, tarih ve kişisel detayları ekleyerek son hali kendine göre özelleştir.</p>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <p>Bu proje <strong>Anthropic Academy — Claude 101</strong> sertifikasının kanıtı olarak hazırlanmıştır.</p>
+  <p style="margin-top:8px;">Araç: Claude (Anthropic) · Dil: Türkçe · Yıl: 2026</p>
+</footer>
+
+</body>
+</html>
